@@ -7,7 +7,7 @@ ORDER = ["hook", "title", "main1", "main2", "main3", "main4", "gate", "trace", "
 
 
 def seconds(f):
-    return float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", f], capture_output=True, text=True, check=True).stdout)
+    return float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "default=nk=1:nw=1", f], capture_output=True, text=True, check=True).stdout)
 
 
 files = [os.path.join(CLIPS, n + ".mp4") for n in ORDER]; at, starts = 0.0, {}
