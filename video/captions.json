@@ -1,0 +1,103 @@
+{
+ "hook": [
+  [
+   0.6,
+   4.0,
+   "An agent sent this invoice this morning."
+  ],
+  [
+   4.3,
+   7.2,
+   "An industrial pump for €1.75. It should be €1,750."
+  ],
+  [
+   7.5,
+   10.4,
+   "One agent misread a price. Four others acted on it."
+  ]
+ ],
+ "main": [
+  [
+   1.8,
+   6,
+   "Every action names the facts it rests on. So ask why."
+  ],
+  [
+   6.3,
+   10.2,
+   "The price came from the cost. The cost came from the price list."
+  ],
+  [
+   10.5,
+   15.4,
+   "In German, € 1.250 is one thousand two hundred and fifty. The agent read 1.25."
+  ],
+  [
+   16.8,
+   21,
+   "Give the right value."
+  ],
+  [
+   21.6,
+   25.6,
+   "Stet tries the repair on a copy first. Nothing has changed yet."
+  ],
+  [
+   25.9,
+   30.8,
+   "10 actions rested on the wrong number. 22 did not."
+  ],
+  [
+   31.1,
+   36.6,
+   "Restoring a backup would have thrown away all 32."
+  ],
+  [
+   36.9,
+   41.6,
+   "The red line follows the mistake from agent to agent."
+  ],
+  [
+   43.4,
+   49.2,
+   "Now it is real. Prices are restored, orders cancelled."
+  ],
+  [
+   49.5,
+   55.8,
+   "Invoices get a credit note. Customers get a correction."
+  ],
+  [
+   56.2,
+   61.6,
+   "This order should never have been invoiced: it is over the credit limit."
+  ],
+  [
+   64.4,
+   69.6,
+   "The result is the same as a run that had the right price from the start."
+  ],
+  [
+   71.6,
+   77.3,
+   "A bank transfer cannot be undone, so that one is handed to you."
+  ]
+ ],
+ "outside": [
+  [
+   0.4,
+   3.4,
+   "Later, the supplier changes the price of a valve."
+  ],
+  [
+   4,
+   9.6,
+   "Five of Claude’s actions relied on it. Five might have. Stet will not guess."
+  ],
+  [
+   9.9,
+   14.8,
+   "A person decides. Then the repair runs."
+  ]
+ ]
+}

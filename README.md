@@ -2,7 +2,7 @@
 
 **One agent got a number wrong. Four others acted on it. Stet takes back only what rested on that number and lets the rest stand.**
 
-[Try it](https://stet-undo.vercel.app) · [Architecture](docs/architecture.md)
+[Try it](https://stet-undo.vercel.app) · [Architecture](docs/architecture.md) · [Design notes](docs/design-notes.md)
 
 ![An invoice with one price circled in red](docs/stet.png)
 

@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(../web/fonts/Geist.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(../web/fonts/GeistMono.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0d0c0c;color:#f2f1ef;font-family:Geist,sans-serif;font-size:36px}
+.s{position:absolute;inset:0;display:none}.s.on{display:block}
+.c{position:absolute;left:0;right:0;text-align:center}
+.big{font-size:104px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.mono{font-family:Mono,monospace}.dim{color:#8b8784}.red{color:#f0564a}
+.cap{position:absolute;left:0;right:0;top:960px;height:120px;line-height:116px;text-align:center;font-size:36px;font-weight:450;color:#f0f0f0}
+.strike{position:relative;display:inline-block}.strike i{position:absolute;left:-1%;top:56%;height:9px;width:102%;background:#f0564a;transform-origin:0 50%}
+.term{position:absolute;left:230px;right:230px;font-family:Mono,monospace;font-size:32px;line-height:54px;white-space:pre}
+.term div{height:54px}
+.name{position:relative;display:inline-block;font-size:260px;font-weight:600;letter-spacing:-.045em;line-height:1}
+.dots{display:flex;justify-content:space-between;margin:26px 8px 0}.dots i{width:22px;height:22px;border-radius:50%;background:#f0564a}
+</style><body></body>
+<script>
+const cl=u=>Math.min(1,Math.max(0,u)), ex=u=>u>=1?1:1-2**(-10*cl(u)), io=u=>{u=cl(u);return u*u*(3-2*u)};
+const on=(t,a,b,f=.3)=>Math.min(cl((t-a)/f),cl((b-t)/f));            // fades in at a, out at b
+const el=(html,parent)=>{const d=document.createElement('div');d.innerHTML=html;const e=d.firstElementChild;parent.append(e);return e};
+const css=(e,o)=>Object.assign(e.style,o);
+const S={}, caps=(p,list)=>{const e=list.map(([a,b,x])=>[a,b,el(`<div class="cap">${x}</div>`,p)]);return t=>e.forEach(([a,b,n])=>css(n,{opacity:on(t,a,b,.25)}))};
+const scene=(id,make)=>{const p=el(`<div class="s" id="${id}"></div>`,document.body);S[id]={p,draw:make(p)}};
+
+scene('title',p=>{
+  const a=el(`<div class="c big" style="top:440px"><span class="strike">Undo everything.<i></i></span></div>`,p), line=a.querySelector('i');
+  const b=el(`<div class="c big" style="top:440px">Undo what was wrong.</div>`,p), c=el(`<div class="c big" style="top:570px">Let the rest stand.</div>`,p);
+  const n=el(`<div class="c" style="top:330px"><div class="name">Stet<div class="dots">${'<i></i>'.repeat(5)}</div></div></div>`,p), dots=[...n.querySelectorAll('.dots i')];
+  const cap=caps(p,[[4.9,8.2,'What a proofreader writes beside a crossed-out word: let it stand.']]);
+  return t=>{ const up=ex((t-1.9)/.9), gone=cl((t-4.1)/.35);
+    css(a,{opacity:cl(t/.3)*(1-.72*up)*(1-gone),transform:`translateY(${-160*up}px)`}); css(line,{transform:`scaleX(${io((t-1.05)/.45)})`});
+    css(b,{opacity:cl((t-2)/.3)*(1-gone),transform:`translateY(${50*(1-ex((t-2)/.9))}px)`}); css(c,{opacity:cl((t-2.7)/.3)*(1-gone),transform:`translateY(${50*(1-ex((t-2.7)/.9))}px)`});
+    css(n,{opacity:cl((t-4.45)/.3),transform:`translateY(${30*(1-ex((t-4.45)/1))}px)`}); dots.forEach((d,i)=>css(d,{transform:`scale(${ex((t-5-.13*i)/.5)})`})); cap(t); };
+});
+
+scene('gate',p=>{
+  // every reply below is the gateway's own, word for word
+  const L=[[.3,'<span class="dim">agent ›</span> set_cost  P-40  1250'],[1.3,'<span class="red">Refused: Say which facts this is based on.</span>'],[2.6,''],
+    [2.7,'<span class="dim">agent ›</span> record_fact  price-list  "P-40 Booster pump: € 1,250"'],[3.9,'<span class="red">Refused: The quote is not in the document. Copy the exact words.</span>'],[5.1,''],
+    [5.2,'<span class="dim">agent ›</span> record_fact  price-list  "P-40 Booster pump: € 1.250"'],[6.3,'f1: the cost of a booster pump = 1250'],[7.1,''],
+    [7.2,'<span class="dim">agent ›</span> set_cost  P-40  1250  because f1'],[8.2,'Done.']];
+  const box=el(`<div class="term" style="top:190px"></div>`,p), r=L.map(([a,x])=>[a,el(`<div>${x||' '}</div>`,box)]);
+  const cap=caps(p,[[.2,4.9,'Agents reach the business only through Stet. No reason, no action.'],[5.2,10,'Every fact carries the exact words it came from.']]);
+  return t=>{ r.forEach(([a,e])=>css(e,{opacity:cl((t-a)/.15),transform:`translateY(${10*(1-ex((t-a)/.5))}px)`})); cap(t); };
+});
+
+scene('trace',p=>{
+  const N=32,used=new Set([0,1,9,14,19,20,23,24,28]),miss=30,extra=new Set([4,8,12,17,25,27]);
+  const svg=el(`<svg width="1920" height="960" style="position:absolute;left:0;top:0"></svg>`,p),mk=(n,o)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in o)e.setAttribute(k,o[k]);svg.append(e);return e};
+  const D=[...Array(N)].map((_,i)=>{const x=435+(i%8)*150,y=235+Math.floor(i/8)*150;return{i,x,y,ring:mk('circle',{cx:x,cy:y,r:46,fill:'none',stroke:'#f2f1ef','stroke-width':4,'stroke-dasharray':'8 8'}),dot:mk('circle',{cx:x,cy:y,r:28,fill:'#4a4644'})}});
+  const cap=caps(p,[[.3,3,'32 actions, one wrong fact.'],[3.2,6.3,'First Stet follows the reasons. These are taken back.'],[6.5,9.4,'But an agent can forget to name a reason.'],[9.6,14,'So Stet also follows what each agent had been shown, and asks a person about the rest.']]);
+  const mix=(a,b,u)=>`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*u))})`,G=[74,70,68],R=[240,86,74];
+  return t=>{ D.forEach(d=>{ const s=ex((t-.2-d.i*.025)/.6); let u=0;
+      if(used.has(d.i)) u=cl((t-3.4-[...used].indexOf(d.i)*.16)/.25);
+      const blink=d.i===miss&&t>6.7?.5+.5*Math.sin((t-6.7)*7)*(t<9.3?1:0):0;
+      d.dot.setAttribute('fill',d.i===miss&&t>6.7&&t<9.4?mix(G,[242,241,239],blink):mix(G,R,u)); d.dot.setAttribute('r',28*s*(1+.12*Math.sin(Math.PI*cl(u))));
+      const q=d.i===miss||extra.has(d.i); d.ring.setAttribute('opacity',q?cl((t-9.9-d.i*.045)/.25):0); d.ring.setAttribute('r',36+10*ex((t-9.9-d.i*.045)/.7)); }); cap(t); };
+});
+
+scene('tests',p=>{
+  const T=['no reason, no action','a fact shown to someone else cannot be used as a reason','a fact that turned out wrong cannot be used again','an agent cannot approve a large payment, and cannot overpay','a value read back from the database keeps its history','an agent that hides its reason is caught, because it was shown the fact','a changed, removed or reordered entry breaks the journal','any source fact, given any other value, repairs to exactly a clean run','a row someone changed by hand is left to a person','cut off after any step, a repair picks up and finishes once',"an agent's token cannot plan or apply a repair",'if an entry cannot be stored, the action is not reported as done'];
+  const box=el(`<div class="term" style="top:110px"></div>`,p); const h=el(`<div><span class="dim">$</span> npm test</div>`,box); const r=T.map((x,i)=>[.7+i*.2,el(`<div><span class="dim">✔</span> ${x}</div>`,box),i===9]); el('<div> </div>',box); const f=el('<div>tests 41   pass 41   fail 0</div>',box);
+  const cap=caps(p,[[.5,4,'41 tests against the real engine.'],[4.3,8.5,'Cut the power after any step, and the repair picks up where it stopped.']]);
+  return t=>{ css(h,{opacity:cl(t/.2)}); r.forEach(([a,e,k])=>css(e,{opacity:cl((t-a)/.12)*(k?1:1-.68*io((t-4.2)/.5))})); css(f,{opacity:cl((t-3.3)/.12)*(1-.68*io((t-4.2)/.5))}); cap(t); };
+});
+
+scene('mcp',p=>{
+  const q=x=>`<span class="dim">Claude ›</span> ${x}`;
+  const L=[q('record_fact  price-list  "V-12 Gate valve: € 38,50"'),'f2: the cost of a gate valve = 38.5',q('record_fact  order-alder  "2 x V-12"'),'f6: valves Alder Farm ordered = 2',q('set_cost  V-12  38.50  because f2'),'Done.',q('set_price  V-12  53.90  because f1 f2'),'Done.',q('look_up  products  V-12  price'),'f9: the price of V-12 = 53.9',q('create_quote  alder  6 × H-8  2 × V-12  216.16  because f5 f6 f8 f9'),'Done.',q('issue_invoice  alder  Q-101  216.16  because f5 f6 f8 f9 f10'),'Done.',q('send_email  alder  "Your order comes to €216.16"'),'Done.'];
+  const view=el(`<div style="position:absolute;left:0;right:0;top:120px;height:756px;overflow:hidden"></div>`,p),box=el(`<div class="term" style="top:0;left:170px;right:100px"></div>`,view),r=L.map((x,i)=>[.4+i*.42,el(`<div>${x}</div>`,box)]);
+  const again=el(`<div class="c dim" style="top:896px;font-size:26px">Claude’s own calls, made again for this recording</div>`,p);
+  const cap=caps(p,[[.3,4,'It works with outside agents too. This is Claude, connected over MCP.'],[4.2,8.6,'It reads the documents, sets prices and bills a customer.']]);
+  return t=>{ const n=L.reduce((m,_,i)=>m+ex((t-r[i][0])/.35)*(t>r[i][0]?1:0),0); css(box,{transform:`translateY(${-54*Math.max(0,n-14)}px)`}); r.forEach(([a,e])=>css(e,{opacity:cl((t-a)/.12)})); css(again,{opacity:on(t,.4,8.6,.3)}); cap(t); };
+});
+
+scene('refused',p=>{
+  const box=el(`<div class="term" style="top:410px"></div>`,p),a=el(`<div><span class="dim">Claude ›</span> set_price  V-12  53.90  because f1 f2</div>`,box),b=el(`<div class="red">Refused: f2 turned out to be wrong and can no longer be used.</div>`,box);
+  const cap=caps(p,[[.3,4.6,'And the old number cannot come back.']]);
+  return t=>{ css(a,{opacity:cl((t-.3)/.15)}); css(b,{opacity:cl((t-1.4)/.15)}); cap(t); };
+});
+
+scene('numbers',p=>{
+  const a=el(`<div class="c" style="top:300px"><div style="font-size:300px;font-weight:600;letter-spacing:-.05em;line-height:1"><span></span> <span class="dim" style="font-weight:500">of 64</span></div></div>`,p),num=a.querySelector('span');
+  const b=el(`<div style="position:absolute;inset:0"><div style="position:absolute;left:240px;top:430px;width:1440px;height:130px;overflow:hidden"><i style="position:absolute;inset:0;background:#e9e6e2"></i><i style="position:absolute;left:0;top:0;bottom:0;width:17.03%;background:#f0564a;transform-origin:0 0"></i></div><div class="w1" style="position:absolute;left:240px;top:300px;font-size:64px;font-weight:600;letter-spacing:-.03em">347 <span class="dim" style="font-size:36px;font-weight:450;letter-spacing:0">taken back</span></div><div class="w2" style="position:absolute;right:240px;top:590px;font-size:64px;font-weight:600;letter-spacing:-.03em">1,690 <span class="dim" style="font-size:36px;font-weight:450;letter-spacing:0">kept</span></div></div>`,p),bar=b.querySelector('div'),red=b.querySelectorAll('i')[1];
+  const c=el(`<div class="c big" style="top:300px;line-height:1.35"><div>75% <span class="dim">traced</span></div><div>25% <span class="dim">put to a person</span></div><div>0 <span class="dim">missed</span></div></div>`,p),rows=[...c.children];
+  const note=el(`<div class="c dim" style="top:860px;font-size:28px">Measured with rule-based agents. Not yet with a language model.</div>`,p);
+  const cap=caps(p,[[.3,3.9,'64 wrong values, each repaired to exactly what a clean run gives.'],[4.2,7.9,'A backup would undo all 2,037 actions since. Stet undid 17%.'],[8.2,13,'Even when agents forgot one reason in five.']]);
+  return t=>{ css(a,{opacity:on(t,.1,4,.25)}); num.textContent=Math.round(64*ex((t-.2)/1.6));
+    css(b,{opacity:on(t,4.1,8,.25)}); css(bar,{clipPath:`inset(0 ${100*(1-ex((t-4.2)/1.1))}% 0 0)`}); css(red,{transform:`scaleX(${ex((t-5.1)/1)})`}); css(b.querySelector('.w1'),{opacity:cl((t-5.3)/.3)}); css(b.querySelector('.w2'),{opacity:cl((t-5.7)/.3)});
+    css(c,{opacity:on(t,8.1,13.1,.25)}); rows.forEach((e,i)=>css(e,{opacity:cl((t-8.3-i*.45)/.3),transform:`translateY(${40*(1-ex((t-8.3-i*.45)/.9))}px)`})); css(note,{opacity:on(t,.4,13.1,.3)}); cap(t); };
+});
+
+scene('end',p=>{
+  const n=el(`<div class="c" style="top:300px"><div class="name">Stet<div class="dots">${'<i></i>'.repeat(5)}</div></div></div>`,p),dots=[...n.querySelectorAll('.dots i')];
+  const u=el(`<div class="c" style="top:760px;font-size:44px">stet-undo.vercel.app</div>`,p),g=el(`<div class="c dim" style="top:826px;font-size:32px">github.com/sarthakviche/stet</div>`,p);
+  return t=>{ css(n,{opacity:cl(t/.35),transform:`translateY(${26*(1-ex(t/1.1))}px)`}); dots.forEach((d,i)=>css(d,{transform:`scale(${ex((t-.6-.13*i)/.5)})`})); css(u,{opacity:cl((t-1.4)/.4)}); css(g,{opacity:cl((t-1.7)/.4)}); };
+});
+window.LEN={title:8.4,gate:10.2,trace:14.2,tests:8.7,mcp:8.8,refused:4.8,numbers:13.3,end:5.5};
+window.pick=async id=>{for(const k in S)S[k].p.classList.toggle('on',k===id);S[id].draw(0);await document.fonts.load('600 20px Geist');await document.fonts.load('400 20px Mono');await document.fonts.ready};
+window.seek=(id,t)=>S[id].draw(t);
+</script>
