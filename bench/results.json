@@ -1,0 +1,106 @@
+{
+  "repair": {
+    "cases": 64,
+    "exact": 64,
+    "actionsSinceTheError": 2037,
+    "reversedByStet": 347,
+    "kept": 1690,
+    "keptShare": 83,
+    "handedToAPerson": 36,
+    "slowestMs": 35
+  },
+  "forgetting": {
+    "runsEach": 200,
+    "affectedPerRun": 10,
+    "rows": [
+      {
+        "rate": 0,
+        "checks": false,
+        "traced": 100,
+        "person": 0,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 0,
+        "caught": 0
+      },
+      {
+        "rate": 0,
+        "checks": true,
+        "traced": 100,
+        "person": 0,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 0,
+        "caught": 0
+      },
+      {
+        "rate": 0.05,
+        "checks": false,
+        "traced": 86.8,
+        "person": 13.3,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 948,
+        "caught": 9
+      },
+      {
+        "rate": 0.05,
+        "checks": true,
+        "traced": 91.9,
+        "person": 8.1,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 948,
+        "caught": 346
+      },
+      {
+        "rate": 0.1,
+        "checks": false,
+        "traced": 75.5,
+        "person": 24.6,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 1870,
+        "caught": 28
+      },
+      {
+        "rate": 0.1,
+        "checks": true,
+        "traced": 85.3,
+        "person": 14.7,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 1870,
+        "caught": 725
+      },
+      {
+        "rate": 0.2,
+        "checks": false,
+        "traced": 57.1,
+        "person": 42.9,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 3472,
+        "caught": 126
+      },
+      {
+        "rate": 0.2,
+        "checks": true,
+        "traced": 74.8,
+        "person": 25.3,
+        "missed": 0,
+        "needlessAsksPerRun": 6,
+        "runsWithMiss": 0,
+        "forgotten": 3472,
+        "caught": 1473
+      }
+    ]
+  }
+}

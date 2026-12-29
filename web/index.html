@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stet: undo one agent's mistake, keep the rest</title>
+<meta name="description" content="When one AI agent gets a fact wrong, Stet finds everything other agents built on it, takes back only that, and lets the rest stand.">
+<meta property="og:title" content="Stet">
+<meta property="og:description" content="Undo one agent's mistake. Keep the rest.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23c8281c'%3E%3Ccircle cx='6' cy='20' r='3'/%3E%3Ccircle cx='16' cy='20' r='3'/%3E%3Ccircle cx='26' cy='20' r='3'/%3E%3C/g%3E%3Cpath d='M3 11h26' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/">Stet</a>
+  <nav>
+    <a href="#documents">Try another mistake</a>
+    <a href="#how">How it works</a>
+    <a href="https://github.com/sarthakviche/stet">Source</a>
+  </nav>
+</header>
+<main id="page">
+  <noscript>Stet needs JavaScript to run.</noscript>
+</main>
+<div class="static">
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="how">
+      <div><h3>Agents give their reasons</h3><p>Agents reach the business only through Stet. Every value they learn gets a number, and every action has to name the ones it rests on. No reason, no action.</p></div>
+      <div><h3>Stet follows them</h3><p>When a value turns out to be wrong, Stet follows it through other agents and through the database, tries the repair on a copy, and shows you the plan.</p></div>
+      <div><h3>You decide</h3><p>Nothing is taken back until you say so. Agents cannot correct a value or approve a repair. What cannot be reversed, like a bank transfer, is handed to you.</p></div>
+    </div>
+    <h3>What it does not do</h3>
+    <ul class="limits">
+      <li>It does not notice mistakes by itself. A person, or a check of yours, has to say which value was wrong.</li>
+      <li>It cannot follow what agents tell each other outside it.</li>
+      <li>If an agent leaves out a reason, Stet still knows what it had been shown. It then asks you, which costs your time.</li>
+    </ul>
+  </section>
+</div>
+<footer>
+  <p><b>Stet</b> is what a proofreader writes beside a crossed-out word to say: let it stand.</p>
+  <p id="about"></p>
+</footer>
+<div id="status" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

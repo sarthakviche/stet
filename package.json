@@ -1,0 +1,26 @@
+{
+  "name": "stet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Undo what one wrong fact caused across a team of AI agents, and let the rest stand.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node scripts/build.mjs && node dist/server.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node dist/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"test/*.test.ts\"",
+    "bench": "node --experimental-strip-types --disable-warning=ExperimentalWarning bench/bench.ts",
+    "model:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/model-check.ts"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
