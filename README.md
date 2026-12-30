@@ -81,7 +81,7 @@ The first real run went badly, which is why it was worth doing. We had not told 
 
 ## Tests
 
-45 tests, run with `npm test`. Among them: a repair cut off after every single step and resumed, a hand-edited row that must not be overwritten, a wrongly skipped order that must appear after the correction, a tampered journal, an agent trying to approve its own repair, and an outside agent working through the official MCP client.
+49 tests, run with `npm test`. Among them: a repair cut off after every single step and resumed, a hand-edited row that must not be overwritten, a wrongly skipped order that must appear after the correction, a tampered journal, an agent trying to approve its own repair, and an outside agent working through the official MCP client.
 
 ## Built on
 

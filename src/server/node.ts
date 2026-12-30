@@ -26,7 +26,7 @@ const app = createApp({ secret: secrets.signing, model: modelFromEnv(process.env
 const mcp = mcpHandler(() => gw, secrets.agent);
 
 async function page(pathname: string): Promise<Response> {
-  const file = resolve(pages, `.${pathname === "/" ? "/index.html" : decodeURIComponent(pathname)}`);
+  const file = resolve(pages, `.${/^\/(app\/?)?$/.test(pathname) ? "/index.html" : decodeURIComponent(pathname)}`);
   if (!file.startsWith(pages + sep)) return new Response("Not found", { status: 404 });
   try {
     return new Response(await readFile(file), { headers: { "content-type": TYPES[extname(file)] ?? "application/octet-stream" } });

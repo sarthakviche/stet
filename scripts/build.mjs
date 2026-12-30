@@ -7,7 +7,7 @@ const server = { bundle: true, platform: "node", target: "node22", format: "esm"
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist/static", { recursive: true });
 cpSync("web/fonts", "dist/static/fonts", { recursive: true });
-for (const file of ["index.html", "style.css"]) cpSync(`web/${file}`, `dist/static/${file}`);
+for (const file of ["index.html", "style.css", "favicon.svg"]) cpSync(`web/${file}`, `dist/static/${file}`);
 await Promise.all([
   build({ entryPoints: ["web/app.ts"], outfile: "dist/static/app.js", bundle: true, format: "esm", target: "es2022", minify: true, logLevel: "warning" }),
   build({ ...server, entryPoints: ["src/server/node.ts"], outfile: "dist/server.mjs" }),
@@ -37,6 +37,7 @@ if (process.argv.includes("--vercel")) {
       { src: "/(.*)", headers, continue: true },
       { src: "/fonts/(.*)", headers: { "cache-control": "public, max-age=31536000, immutable" }, continue: true },
       { src: "/api/(.*)", dest: "/api" },
+      { src: "/app/?", dest: "/index.html" },
       { handle: "filesystem" },
       { src: "/(.*)", status: 404, dest: "/index.html" },
     ],
