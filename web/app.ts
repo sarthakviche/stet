@@ -71,6 +71,7 @@ let held: Held = { entries: [], signature: "" };
 let summary: Summary;
 let docs: Documents = {};
 let model: string | null = null;
+let workedBy: string[] = [];
 
 const facts = () => new Map(held.entries.flatMap((e) => (e.type === "fact" ? [[e.fact.id, e.fact] as const] : [])));
 const actions = () => held.entries.filter((e): e is Action => e.type === "action");
@@ -90,10 +91,11 @@ async function follow(response: Response, onEntry: (entry: Sealed) => void = () 
     const lines = (rest + value).split("\n");
     rest = lines.pop()!;
     for (const line of lines) {
-      const message = JSON.parse(line) as { entry?: Sealed; done?: { signature: string; summary: Summary; first?: Sealed }; failed?: { message: string; signature: string } };
+      const message = JSON.parse(line) as { entry?: Sealed; done?: { signature: string; summary: Summary; first?: Sealed; usage?: { models: string[] } }; failed?: { message: string; signature: string } };
       if (message.entry) { held.entries.push(message.entry); onEntry(message.entry); }
       if (message.done) {
         if (message.done.first) held.entries.unshift(message.done.first);
+        if (message.done.usage) workedBy = message.done.usage.models;
         held.signature = message.done.signature;
         summary = message.done.summary;
         problem = "";
@@ -415,12 +417,12 @@ async function start(agents: "rules" | "model" = "rules"): Promise<void> {
 function about(agents: string): void {
   const box = document.getElementById("about")!;
   box.replaceChildren(
-    agents === "model" ? `This morning was worked by ${model}. ` : "This morning was worked by simple rule-based agents when you opened the page. ",
+    agents === "model" ? `This morning was worked by ${workedBy.join(", then ") || model}. ` : "This morning was worked by simple rule-based agents when you opened the page. ",
     "The company is invented. Every action ran against a real database.");
   if (model) {
     const other = agents === "model" ? "rules" : "model";
     box.append(" ", h("button", {
-      class: "plain", onclick: press(async () => { status.textContent = other === "model" ? "Live agents are working through the morning. This takes about a minute." : ""; await start(other); status.textContent = ""; scrollTo({ top: 0 }); }),
+      class: "plain", onclick: press(async () => { status.textContent = other === "model" ? "Live agents are working through the morning. This takes two to five minutes." : ""; await start(other); status.textContent = ""; scrollTo({ top: 0 }); }),
     }, other === "model" ? "Run it with a live model" : "Back to rule-based agents"));
   }
 }

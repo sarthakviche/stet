@@ -16,6 +16,8 @@ export interface Tool {
   description: string;
   args: Record<string, { type: ArgType; about: string }>;
   contract: Contract;
+  /** The words go to a customer, so every amount written in them needs a reason too. */
+  outgoing?: true;
   run(args: Args, world: World): Effect;
   /** For `compensate` tools: the opposite action. */
   compensate?(effect: readonly Change[], world: World): Effect;
@@ -208,6 +210,7 @@ export const TOOLS: Record<string, Tool> = {
       body: { type: "text", about: "Plain text body" },
     },
     contract: "compensate",
+    outgoing: true,
     run(a, w) {
       const c = need(w, "customers", a.customer);
       const id = w.nextId("MSG");
@@ -276,6 +279,16 @@ export function checkArgs(tool: Tool, args: unknown): string | undefined {
     }
   }
   return undefined;
+}
+
+/** Amounts written in outgoing text, each with the values it can stand for: "1.250" is read both ways. */
+export function moneyInWords(tool: Tool, args: Args): { text: string; values: number[] }[] {
+  if (!tool.outgoing) return [];
+  const words = Object.entries(tool.args).flatMap(([name, { type }]) => (type === "text" ? [String(args[name])] : [])).join("\n");
+  return [...words.matchAll(/(?:[€$£]|\bEUR)\s?(\d[\d.,]*)|(\d[\d.,]*)\s?(?:€|EUR\b|euros?\b)/gi)].map((m) => {
+    const n = (m[1] ?? m[2]!).replace(/[.,]+$/, "");
+    return { text: m[0].replace(/[.,]+$/, ""), values: [Number(n.replaceAll(",", "")), Number(n.replaceAll(".", "").replace(",", "."))].filter(Number.isFinite) };
+  });
 }
 
 /** Every amount of money in the arguments, for the uncited-value check. */

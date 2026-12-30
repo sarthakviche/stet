@@ -156,3 +156,15 @@ test("only the server's key can sign, and a shortened journal does not pass", ()
   assert.ok(!Journal.from(journal.entries.slice(0, -1)).verify(signature, ours.publicKey));
   assert.ok(!journal.verify("", ours.publicKey));
 });
+
+test("an amount in an email needs a reason, however it is written", () => {
+  const { gw } = desk();
+  const total = gw.record("mail", "Accounts", { document: "price-list", key: "total", label: "the order total", value: 1250, quote: "P-40 Booster pump: € 1.250" });
+  const date = gw.record("mail", "Accounts", { document: "order-marina", key: "date", label: "the delivery date", value: "Friday 8 January", quote: "by Friday 8 January" });
+  const mail = (subject: string, because: string[]) => gw.act("mail", "Accounts", "send_email", { customer: "marina", subject, body: "Delivery by Friday 8 January, 4 pumps." }, because);
+  for (const made of ["Order total: $1,500.00", "Your total is 1500 euros", "Total EUR 1.500,00"]) assert.throws(() => mail(made, [date.id]), /none of the reasons you gave/, made);
+  assert.throws(() => mail("Total: €1,250.00", [date.id]), /none of the reasons you gave/, "the right amount still needs its reason");
+  assert.equal(gw.world.rows("emails").length, 0);
+  for (const right of ["Total: €1,250.00", "Total: € 1.250,00", "It comes to 1250 EUR.", "Your order is being checked"]) mail(right, [total.id, date.id]);
+  assert.equal(gw.world.rows("emails").length, 4);
+});

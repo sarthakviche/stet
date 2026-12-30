@@ -7,7 +7,7 @@
     "kept": 1690,
     "keptShare": 83,
     "handedToAPerson": 36,
-    "slowestMs": 35
+    "slowestMs": 32
   },
   "forgetting": {
     "runsEach": 200,
@@ -55,7 +55,7 @@
         "needlessAsksPerRun": 6,
         "runsWithMiss": 0,
         "forgotten": 948,
-        "caught": 346
+        "caught": 374
       },
       {
         "rate": 0.1,
@@ -71,13 +71,13 @@
       {
         "rate": 0.1,
         "checks": true,
-        "traced": 85.3,
-        "person": 14.7,
+        "traced": 85.5,
+        "person": 14.6,
         "missed": 0,
         "needlessAsksPerRun": 6,
         "runsWithMiss": 0,
         "forgotten": 1870,
-        "caught": 725
+        "caught": 786
       },
       {
         "rate": 0.2,
@@ -93,13 +93,13 @@
       {
         "rate": 0.2,
         "checks": true,
-        "traced": 74.8,
-        "person": 25.3,
+        "traced": 75,
+        "person": 25.1,
         "missed": 0,
         "needlessAsksPerRun": 6,
         "runsWithMiss": 0,
         "forgotten": 3472,
-        "caught": 1473
+        "caught": 1567
       }
     ]
   }

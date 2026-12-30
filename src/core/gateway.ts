@@ -1,5 +1,5 @@
 import { Journal } from "./journal.ts";
-import { checkArgs, eur, moneyIn, RuleError, TOOLS, type Args } from "./tools.ts";
+import { checkArgs, eur, moneyIn, moneyInWords, RuleError, TOOLS, type Args } from "./tools.ts";
 import type { ActionEntry, AgentName, Change, Draft, Fact, Json, Row } from "./types.ts";
 import { World } from "./world.ts";
 
@@ -214,6 +214,13 @@ export class Gateway {
     }
   }
 
+  /** An amount told to a customer must be one of the reasons given. Otherwise it was made up, or a reason is missing. */
+  #checkWords(tool: string, args: Args, because: string[]): void {
+    const cited = new Set(because.map((id) => this.journal.facts.get(id)!.value));
+    const odd = moneyInWords(TOOLS[tool]!, args).find(({ values }) => !values.some((v) => cited.has(v)));
+    if (odd) throw new Refusal(`The text says ${odd.text}, and none of the reasons you gave is that amount. Add the fact it comes from, or leave the amount out.`);
+  }
+
   /**
    * Do something. Returns the action, or throws a Refusal the agent can learn from.
    * During a redo, an identical action that still stands is confirmed, not repeated.
@@ -228,6 +235,7 @@ export class Gateway {
       if (!this.options.lax) {
         this.#checkReasons(ctx, reasons);
         this.#checkSilentUse(ctx, name, args, reasons);
+        this.#checkWords(name, args, reasons);
       }
       if (this.#redoing) {
         const same = this.standing().find((a) =>

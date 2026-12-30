@@ -69,7 +69,7 @@ A refusal is returned to the agent in words, so it can put it right.
 | Someone edited a row by hand since | Not overwritten; handed to a person | `repair.test.ts` |
 | Journal cannot be stored | The change is rolled back and not reported as done | `server.test.ts` |
 | Journal edited, cut short or reordered | Refused | `gateway.test.ts`, `server.test.ts` |
-| Model provider busy, slow or down | Retries with growing pauses, then stops with a clear message; what was done is kept | `model.test.ts` |
+| Model provider busy, slow or down | Retries with growing pauses, moves to the second provider if one is set, then stops with a clear message; what was done is kept | `model.test.ts` |
 | Agent tries to approve its own repair | It has no such tool, and its token is refused | `server.test.ts` |
 
 ## Who can do what

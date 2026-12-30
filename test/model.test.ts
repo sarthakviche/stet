@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { brokenRules } from "../src/core/audit.ts";
 import { Gateway } from "../src/core/gateway.ts";
 import { applyRepair, planRepair } from "../src/core/repair.ts";
-import { type ModelConfig, runModel } from "../src/agents/model.ts";
+import { type ModelConfig, modelFromEnv, runModel } from "../src/agents/model.ts";
 import { HARBOUR } from "../src/agents/scenario.ts";
 import { byKey } from "./helpers.ts";
 
@@ -75,19 +75,25 @@ function think(brief: string, replies: string[]): { name: string; args: Any }[] 
   return steps;
 }
 
-async function standIn(work: (config: ModelConfig, seen: { busy: number; keys: Set<string> }) => Promise<void>, broken = false) {
-  const seen = { busy: 0, keys: new Set<string>() };
-  let n = 0;
+async function standIn(work: (config: ModelConfig, seen: { busy: number; keys: Set<string>; asked: Any[]; atOnce: number }) => Promise<void>, fail?: (n: number) => { status: number; body: object } | undefined) {
+  const seen = { busy: 0, keys: new Set<string>(), asked: [] as Any[], atOnce: 0 };
+  let n = 0, open = 0;
   const server = createServer(async (req, res) => {
+    seen.atOnce = Math.max(seen.atOnce, ++open);
+    res.on("finish", () => open--);
     let raw = "";
     for await (const part of req) raw += part;
+    await new Promise((done) => setTimeout(done, 5)); // Long enough for requests to overlap.
     seen.keys.add(req.headers.authorization ?? "");
     const send = (status: number, body: object, headers = {}) => { res.writeHead(status, { "content-type": "application/json", ...headers }); res.end(JSON.stringify(body)); };
-    if (broken) return send(401, { error: "bad key" });
-    if (++n === 3) { seen.busy++; return send(429, {}, { "retry-after": "0.01" }); }
+    n++;
+    const failure = fail?.(n);
+    if (failure) return send(failure.status, failure.body);
+    if (n === 3) { seen.busy++; return send(429, {}, { "retry-after": "0.01" }); }
     const { messages } = JSON.parse(raw) as Any;
+    seen.asked.push(...messages);
     const calls = think(messages[1].content, messages.filter((x: Any) => x.role === "tool").map((x: Any) => x.content));
-    send(200, { usage: { total_tokens: 10 }, choices: [{ message: { role: "assistant", content: calls.length ? null : "done", ...(calls.length ? { tool_calls: calls.map((c, i) => ({ id: `c${n}-${i}`, type: "function", function: { name: c.name, arguments: JSON.stringify(c.args) } })) } : {}) } }] });
+    send(200, { usage: { total_tokens: 10 }, choices: [{ message: { role: "assistant", content: calls.length ? null : "done", ...(calls.length ? { tool_calls: calls.map((c, i) => ({ id: `c${n}-${i}`, type: "function", extra_content: { signature: "s" }, function: { name: c.name, arguments: JSON.stringify(c.args) } })) } : {}) } }] });
   });
   await new Promise<void>((ready) => server.listen(0, "127.0.0.1", ready));
   try {
@@ -123,5 +129,42 @@ test("model agents: run, get refused, retry, and redo only what a correction rea
 test("a provider that rejects the key stops the run with a clear message", async () => {
   await standIn(async (config) => {
     await assert.rejects(runModel(new Gateway(HARBOUR, { mode: "model" }), config), /model service failed \(status 401\)/);
-  }, true);
+  }, () => ({ status: 401, body: { error: "bad key" } }));
+});
+
+const signed = (messages: Any[]) => messages.some((m) => m.tool_calls?.some((c: Any) => c.extra_content));
+
+test("when the first provider runs out partway, the second finishes the run", async () => {
+  await standIn(async (second, seenBySecond) => {
+    await standIn(async (first, seenByFirst) => {
+      const gw = new Gateway(HARBOUR, { mode: "model" });
+      const usage = await runModel(gw, { ...first, key: "secret-1", name: "first", next: { ...second, key: "secret-2", name: "second", inTurn: true } });
+      assert.deepEqual(usage.models, ["first", "second"]);
+      assert.deepEqual([...seenBySecond.keys], ["Bearer secret-2"]);
+      assert.deepEqual(usage.unfinished, []);
+      assert.ok(seenByFirst.atOnce > 1);
+      assert.equal(seenBySecond.atOnce, 1, "jobs take turns on a provider with a small limit");
+      assert.equal(gw.world.rows("invoices").length, 3);
+      assert.deepEqual(brokenRules(gw), []);
+      assert.ok(signed(seenByFirst.asked), "the first provider gets its own answers back untouched");
+      assert.ok(seenBySecond.asked.some((m) => m.tool_calls), "a job moved over partway");
+      assert.ok(!signed(seenBySecond.asked), "the second is not sent the first one's extras");
+      assert.ok(!JSON.stringify(usage).includes("secret"), "usage goes to the page, so it holds no key");
+    }, (n) => (n > 6 ? { status: 429, body: [{ error: { details: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] } }] } : undefined));
+  });
+});
+
+test("a limit counted per minute is waited out, not passed on", async () => {
+  await standIn(async (config) => {
+    const usage = await runModel(new Gateway(HARBOUR, { mode: "model" }), { ...config, name: "first", next: { ...config, url: "http://127.0.0.1:9", name: "second" } });
+    assert.deepEqual(usage.models, ["first"]);
+  }, (n) => (n > 4 && n < 9 ? { status: 429, body: [{ error: { details: [{ quotaId: "GenerateRequestsPerMinute", retryDelay: "0.01s" }] } }] } : undefined));
+});
+
+test("keys in the environment decide who is asked first", () => {
+  assert.equal(modelFromEnv({ GEMINI_API_KEY: "", GROQ_API_KEY: "" }), undefined);
+  assert.equal(modelFromEnv({ GEMINI_API_KEY: "a" })?.next, undefined);
+  assert.equal(modelFromEnv({ GROQ_API_KEY: "b" })?.name, "openai/gpt-oss-120b");
+  const both = modelFromEnv({ GEMINI_API_KEY: "a", GROQ_API_KEY: "b" });
+  assert.deepEqual([both?.key, both?.next?.key], ["a", "b"]);
 });

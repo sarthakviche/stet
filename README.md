@@ -34,7 +34,7 @@ npm test
 npm run dev        # http://127.0.0.1:4173
 ```
 
-**With a live model.** Copy `.env.example` to `.env`, add a key for any provider that speaks the OpenAI chat format, then run `node --env-file=.env dist/server.mjs`. The page then offers to run the morning with it. `npm run model:check` does the same in the terminal.
+**With a live model.** Copy `.env.example` to `.env`, add a Gemini key, a Groq key or both, then run `npm run dev`. Gemini is asked first and Groq takes over if it fails. Any other provider that speaks the OpenAI chat format can stand in for Gemini. The page then offers to run the morning with it. `npm run model:check` does the same in the terminal.
 
 **With your own agent.** The self-hosted server speaks MCP at `http://127.0.0.1:4173/mcp`. Use the agent token from `data/secrets.json` as a bearer token. What the agent does appears at `/#live`, which opens with the person token.
 
@@ -59,12 +59,16 @@ npm run dev        # http://127.0.0.1:4173
 |---|---|---|---|
 | 0% | 100% | 0% | 0% |
 | 5% | 91.9% | 8.1% | 0% |
-| 10% | 85.3% | 14.7% | 0% |
-| 20% | 74.8% | 25.3% | 0% |
+| 10% | 85.5% | 14.6% | 0% |
+| 20% | 75.0% | 25.1% | 0% |
 
 Nothing is missed because Stet also knows what each agent had been shown. The price is a person's time: about 6 of the 32 actions per run would also be asked about without needing it. Our first version followed reasons only and missed 4.7% of affected actions at the 5% level; this benchmark is how we found out.
 
-**What we have not measured.** How well a particular language model names its reasons. The model path is tested against a stand-in server that speaks the provider's format. We also drove Stet over MCP as an outside agent, once, by hand: it priced three products and billed one customer, and a changed supplier price then took back the 5 of its 10 actions that depended on it.
+**With a real language model.** We ran the whole morning and its repair twice with `gemini-3.5-flash-lite`. Both times it did the same 32 actions as the rule-based agents and named reasons that let Stet take back the right 10. Both repairs ended at the same €9,866.36, with no house rule broken. We also cut Gemini off after 12 requests in one more run, and `openai/gpt-oss-120b` on Groq finished the morning.
+
+The first real run went badly, which is why it was worth doing. We had not told the agents the customer and product codes, so nothing was billed, and one of them emailed customers totals it had made up. Agents now get the codes, and Stet refuses an email with an amount in it that none of the given reasons holds. It recognises amounts by their currency sign or word, so a bare number in a sentence still gets through.
+
+**What we have not measured.** How often models name their reasons well. Two runs of one small example with one model are a check, not a measurement. We also drove Stet over MCP as an outside agent, once, by hand: it priced three products and billed one customer, and a changed supplier price then took back the 5 of its 10 actions that depended on it.
 
 ## What Stet does not do
 
@@ -77,7 +81,7 @@ Nothing is missed because Stet also knows what each agent had been shown. The pr
 
 ## Tests
 
-41 tests, run with `npm test`. Among them: a repair cut off after every single step and resumed, a hand-edited row that must not be overwritten, a wrongly skipped order that must appear after the correction, a tampered journal, an agent trying to approve its own repair, and an outside agent working through the official MCP client.
+45 tests, run with `npm test`. Among them: a repair cut off after every single step and resumed, a hand-edited row that must not be overwritten, a wrongly skipped order that must appear after the correction, a tampered journal, an agent trying to approve its own repair, and an outside agent working through the official MCP client.
 
 ## Built on
 

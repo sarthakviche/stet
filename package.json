@@ -9,13 +9,13 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "node scripts/build.mjs && node dist/server.mjs",
+    "dev": "node scripts/build.mjs && node --env-file-if-exists=.env dist/server.mjs",
     "build": "node scripts/build.mjs",
-    "start": "node dist/server.mjs",
+    "start": "node --env-file-if-exists=.env dist/server.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"test/*.test.ts\"",
     "bench": "node --experimental-strip-types --disable-warning=ExperimentalWarning bench/bench.ts",
-    "model:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/model-check.ts"
+    "model:check": "node --env-file-if-exists=.env --experimental-strip-types --disable-warning=ExperimentalWarning scripts/model-check.ts"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
