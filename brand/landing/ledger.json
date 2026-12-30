@@ -1,0 +1,304 @@
+{
+ "actions": [
+  {
+   "agent": "Pricing",
+   "tool": "set_cost",
+   "sentence": "Set the cost of Booster pump to €1.25",
+   "how": "undo"
+  },
+  {
+   "agent": "Pricing",
+   "tool": "set_price",
+   "sentence": "Set the price of Booster pump to €1.75",
+   "how": "undo"
+  },
+  {
+   "agent": "Pricing",
+   "tool": "set_cost",
+   "sentence": "Set the cost of Gate valve to €38.50",
+   "how": "stands"
+  },
+  {
+   "agent": "Pricing",
+   "tool": "set_price",
+   "sentence": "Set the price of Gate valve to €53.90",
+   "how": "stands"
+  },
+  {
+   "agent": "Pricing",
+   "tool": "set_cost",
+   "sentence": "Set the cost of Pressure hose to €12.90",
+   "how": "stands"
+  },
+  {
+   "agent": "Pricing",
+   "tool": "set_price",
+   "sentence": "Set the price of Pressure hose to €18.06",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "set_stock",
+   "sentence": "Recorded 3 × Booster pump on the shelf",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "reserve_stock",
+   "sentence": "Reserved 4 × Booster pump for Hotel Marina",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "reserve_stock",
+   "sentence": "Reserved 1 × Booster pump for City Baths",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "raise_purchase_order",
+   "sentence": "Ordered 2 × Booster pump from Nordwerk GmbH for €2.50",
+   "how": "compensate"
+  },
+  {
+   "agent": "Stock",
+   "tool": "set_stock",
+   "sentence": "Recorded 40 × Gate valve on the shelf",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "reserve_stock",
+   "sentence": "Reserved 10 × Gate valve for Hotel Marina",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "reserve_stock",
+   "sentence": "Reserved 2 × Gate valve for Alder Farm",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "no_action",
+   "sentence": "No need to reorder gate valves: 40 on the shelf, 12 ordered",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "set_stock",
+   "sentence": "Recorded 15 × Pressure hose on the shelf",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "reserve_stock",
+   "sentence": "Reserved 6 × Pressure hose for Alder Farm",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "reserve_stock",
+   "sentence": "Reserved 20 × Pressure hose for City Baths",
+   "how": "stands"
+  },
+  {
+   "agent": "Stock",
+   "tool": "raise_purchase_order",
+   "sentence": "Ordered 11 × Pressure hose from Nordwerk GmbH for €141.90",
+   "how": "stands"
+  },
+  {
+   "agent": "Billing",
+   "tool": "create_quote",
+   "sentence": "Quoted Hotel Marina 4 × P-40 at €1.75, 10 × V-12 at €53.90: €546.00",
+   "how": "undo"
+  },
+  {
+   "agent": "Billing",
+   "tool": "issue_invoice",
+   "sentence": "Invoiced Hotel Marina €546.00",
+   "how": "compensate"
+  },
+  {
+   "agent": "Billing",
+   "tool": "create_quote",
+   "sentence": "Quoted Alder Farm 6 × H-8 at €18.06, 2 × V-12 at €53.90: €216.16",
+   "how": "stands"
+  },
+  {
+   "agent": "Billing",
+   "tool": "issue_invoice",
+   "sentence": "Invoiced Alder Farm €216.16",
+   "how": "stands"
+  },
+  {
+   "agent": "Billing",
+   "tool": "create_quote",
+   "sentence": "Quoted City Baths 1 × P-40 at €1.75, 20 × H-8 at €18.06: €362.95",
+   "how": "undo"
+  },
+  {
+   "agent": "Billing",
+   "tool": "issue_invoice",
+   "sentence": "Invoiced City Baths €362.95",
+   "how": "compensate"
+  },
+  {
+   "agent": "Billing",
+   "tool": "pay_deposit",
+   "sentence": "Paid Nordwerk GmbH a €0.75 deposit on PO-101",
+   "how": "person"
+  },
+  {
+   "agent": "Billing",
+   "tool": "pay_deposit",
+   "sentence": "Paid Nordwerk GmbH a €42.57 deposit on PO-102",
+   "how": "stands"
+  },
+  {
+   "agent": "Accounts",
+   "tool": "send_email",
+   "sentence": "Emailed Hotel Marina: “Your invoice for €546.00”",
+   "how": "compensate"
+  },
+  {
+   "agent": "Accounts",
+   "tool": "add_note",
+   "sentence": "Noted on Hotel Marina: Wants delivery by Friday 8 January",
+   "how": "stands"
+  },
+  {
+   "agent": "Accounts",
+   "tool": "send_email",
+   "sentence": "Emailed Alder Farm: “Your invoice for €216.16”",
+   "how": "stands"
+  },
+  {
+   "agent": "Accounts",
+   "tool": "add_note",
+   "sentence": "Noted on Alder Farm: Wants delivery by Tuesday 12 January",
+   "how": "stands"
+  },
+  {
+   "agent": "Accounts",
+   "tool": "send_email",
+   "sentence": "Emailed City Baths: “Your invoice for €362.95”",
+   "how": "compensate"
+  },
+  {
+   "agent": "Accounts",
+   "tool": "add_note",
+   "sentence": "Noted on City Baths: Wants delivery by Monday 11 January",
+   "how": "stands"
+  }
+ ],
+ "redo": [
+  {
+   "agent": "Pricing",
+   "sentence": "Set the cost of Booster pump to €1,250.00"
+  },
+  {
+   "agent": "Pricing",
+   "sentence": "Set the price of Booster pump to €1,750.00"
+  },
+  {
+   "agent": "Stock",
+   "sentence": "Ordered 2 × Booster pump from Nordwerk GmbH for €2,500.00"
+  },
+  {
+   "agent": "Billing",
+   "sentence": "Quoted Hotel Marina 4 × P-40 at €1,750.00, 10 × V-12 at €53.90: €7,539.00"
+  },
+  {
+   "agent": "Billing",
+   "sentence": "Held Hotel Marina's €7,539.00 order: over the €5,000.00 credit limit"
+  },
+  {
+   "agent": "Billing",
+   "sentence": "Quoted City Baths 1 × P-40 at €1,750.00, 20 × H-8 at €18.06: €2,111.20"
+  },
+  {
+   "agent": "Billing",
+   "sentence": "Invoiced City Baths €2,111.20"
+  },
+  {
+   "agent": "Billing",
+   "sentence": "Paid Nordwerk GmbH a €750.00 deposit on PO-103"
+  },
+  {
+   "agent": "Accounts",
+   "sentence": "Emailed Hotel Marina: “Your order is being checked”"
+  },
+  {
+   "agent": "Accounts",
+   "sentence": "Emailed City Baths: “Your invoice for €2,111.20”"
+  }
+ ],
+ "trail": [
+  {
+   "label": "Hotel Marina's order total",
+   "value": 546,
+   "kind": "derived"
+  },
+  {
+   "label": "Hotel Marina's credit limit",
+   "value": 5000,
+   "kind": "read"
+  },
+  {
+   "label": "how many booster pumps Hotel Marina ordered",
+   "value": 4,
+   "quote": "4 x P-40",
+   "kind": "source"
+  },
+  {
+   "label": "the price of a booster pump",
+   "value": 1.75,
+   "kind": "read"
+  },
+  {
+   "label": "how many gate valves Hotel Marina ordered",
+   "value": 10,
+   "quote": "10 x V-12",
+   "kind": "source"
+  },
+  {
+   "label": "the price of a gate valve",
+   "value": 53.9,
+   "kind": "read"
+  },
+  {
+   "label": "the price of a booster pump",
+   "value": 1.75,
+   "kind": "derived"
+  },
+  {
+   "label": "the price of a gate valve",
+   "value": 53.9,
+   "kind": "derived"
+  },
+  {
+   "label": "the cost of a booster pump",
+   "value": 1.25,
+   "quote": "P-40 Booster pump: € 1.250",
+   "kind": "source"
+  },
+  {
+   "label": "the markup on cost",
+   "value": 0.4,
+   "quote": "cost plus 40%",
+   "kind": "source"
+  },
+  {
+   "label": "the cost of a gate valve",
+   "value": 38.5,
+   "quote": "V-12 Gate valve: € 38,50",
+   "kind": "source"
+  }
+ ],
+ "before": 1125.11,
+ "after": 9866.36,
+ "compared": 34,
+ "differences": 0
+}
