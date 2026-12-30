@@ -36,7 +36,7 @@ npm run dev        # http://127.0.0.1:4173
 
 **With a live model.** Copy `.env.example` to `.env`, add a Gemini key, a Groq key or both, then run `npm run dev`. Gemini is asked first and Groq takes over if it fails. Any other provider that speaks the OpenAI chat format can stand in for Gemini. The page then offers to run the morning with it. `npm run model:check` does the same in the terminal.
 
-**With your own agent.** The self-hosted server speaks MCP at `http://127.0.0.1:4173/mcp`. Use the agent token from `data/secrets.json` as a bearer token. What the agent does appears at `/#live`, which opens with the person token.
+**With your own agent.** The self-hosted server speaks MCP at `http://127.0.0.1:4173/mcp`. Use the agent token from `data/secrets.json` as a bearer token. What the agent does appears at `/app#live`, which opens with the person token.
 
 **Check a journal.** Download it from the page, then run `node scripts/verify.mjs stet-journal.json key.pem`, with the key from `/api/key`. The script shares no code with Stet.
 

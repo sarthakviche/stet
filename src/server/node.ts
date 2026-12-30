@@ -12,7 +12,7 @@ import { openStore, secretsIn } from "./store.ts";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".txt": "text/plain; charset=utf-8",
+  ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".txt": "text/plain; charset=utf-8",
 };
 
 const port = Number(process.env.PORT ?? 4173);
@@ -25,8 +25,10 @@ const gw = new Gateway(HARBOUR, { mode: "outside" }, openStore(join(data, "journ
 const app = createApp({ secret: secrets.signing, model: modelFromEnv(process.env), live: { gw, personToken: secrets.person } });
 const mcp = mcpHandler(() => gw, secrets.agent);
 
+const NAMED: Record<string, string> = { "/": "/index.html", "/app": "/app.html", "/app/": "/app.html" };
+
 async function page(pathname: string): Promise<Response> {
-  const file = resolve(pages, `.${/^\/(app\/?)?$/.test(pathname) ? "/index.html" : decodeURIComponent(pathname)}`);
+  const file = resolve(pages, `.${NAMED[pathname] ?? decodeURIComponent(pathname)}`);
   if (!file.startsWith(pages + sep)) return new Response("Not found", { status: 404 });
   try {
     return new Response(await readFile(file), { headers: { "content-type": TYPES[extname(file)] ?? "application/octet-stream" } });
