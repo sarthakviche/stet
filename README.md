@@ -97,6 +97,7 @@ The app has no runtime dependencies beyond Node itself (`node:sqlite`, `node:cry
 - [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) (MIT) as the client in tests and in `scripts/agent.ts`
 - [Geist and Geist Mono](https://vercel.com/font) by Vercel and Basement.studio ([OFL 1.1](web/fonts/OFL.txt))
 - Hosted on Vercel
+- Music in the demo video: "The Climb" by [Scott Buckley](https://www.scottbuckley.com.au), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Written with Claude Code during the hackathon.
 
