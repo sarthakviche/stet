@@ -1,10 +1,12 @@
 # Stet
 
+The undo layer for finance agents that go wrong.
+
 **One agent got a number wrong. Four others acted on it. Stet takes back only what rested on that number and lets the rest stand.**
 
-[Try it](https://stet-undo.vercel.app) · [Architecture](docs/architecture.md) · [Design notes](docs/design-notes.md)
+[Try it](https://stet-undo.vercel.app) · [Open the app](https://stet-undo.vercel.app/app) · [Architecture](docs/architecture.md) · [Design notes](docs/design-notes.md)
 
-![An invoice with one price circled in red](docs/stet.png)
+![The repair plan: 10 actions have to go, 22 can stand](docs/stet.png)
 
 *Stet* is what a proofreader writes beside a crossed-out word to say: let it stand.
 
@@ -15,6 +17,10 @@ A supplier's price list says a pump costs `€ 1.250`. That is one thousand two 
 What now? Restoring a backup throws away 32 actions, 22 of which were fine. Fixing it by hand means finding every place the number went, and also every decision it prevented: one of those orders was over the customer's credit limit and should never have been invoiced.
 
 In a survey of 1,754 senior leaders, 41% said they let agents make or approve material decisions. Only 6% said they have connected controls to monitor agents and reverse their mistakes. ([EY with Oxford Economics, reported by Fortune, December 2026](https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/))
+
+## Where it applies
+
+Stet is built for finance workflows, where one wrong figure turns into money. The example company covers quote to cash (prices, quotes, invoices, credit notes, customer emails), procure to pay (purchase orders, supplier deposits, bank transfers) and credit control. It is an invented business: connectors for real accounting systems are not built yet.
 
 ## What Stet does
 
