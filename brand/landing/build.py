@@ -52,7 +52,7 @@ S=os.path.join(H,'site'); D=os.path.join(S,'landing'); shutil.rmtree(S,ignore_er
 scripts=re.findall(r'<script>(.*?)</script>',t,re.S); assert len(scripts)==2
 open(os.path.join(D,'landing.js'),'w',encoding='utf8',newline='\n').write('\n'.join(scripts))
 q=re.sub(r'<script>.*</script>','<script src="/landing/landing.js"></script>',t,flags=re.S).replace('../fonts/','/fonts/').replace('../logo/favicon.svg','/landing/favicon.svg').replace('@APP@','/app').replace('"images/','"/landing/')
-q=q.replace('<link rel="icon"',f'<meta property="og:title" content="AI will get it wrong. Now you can take it back."><meta property="og:description" content="When one AI agent gets a number wrong, Stet takes back only what rested on it."><meta property="og:image" content="{LIVE}/landing/poster.jpg"><meta property="og:url" content="{LIVE}/"><meta name="twitter:card" content="summary_large_image"><link rel="icon"',1)
+q=q.replace('<link rel="icon"',f'<meta property="og:title" content="Stet: the undo layer for finance agents"><meta property="og:description" content="When an AI agent gets a number wrong and others build on it, Stet undoes that and keeps the rest."><meta property="og:image" content="{LIVE}/landing/poster.jpg"><meta property="og:url" content="{LIVE}/"><meta name="twitter:card" content="summary_large_image"><link rel="icon"',1)
 q=re.sub(r'<div class="slot">.*?</div>','',q)  # a place still waiting for its picture is not shown to the public
 for f in {m for m in re.findall(r'"/landing/([\w.]+\.(?:webp|jpg|png|mp4))"',q)}|{'poster.jpg'}:
     if os.path.exists(os.path.join(H,'images',f)): shutil.copy(os.path.join(H,'images',f),D)
